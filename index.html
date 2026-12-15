@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bevan&amp;family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=2026-11-14">
+<link rel="stylesheet" href="css/styles.css?v=2026-12-15">
 </head>
 <body>
 
@@ -82,6 +82,7 @@
       <h1 class="hero-logo"><img src="assets/ff-wordmark-white.png" alt="Faith and Fitness" width="1000" height="600"></h1>
       <p class="hero-headline">Stronger bodies. <span>Brighter purpose.</span></p>
       <p class="hero-when" data-next-hero>A free monthly class · Winter Park, FL</p>
+      <p class="hero-special" data-next-special hidden></p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="https://www.troikastrengthandfitness.com/about-4" target="_blank" rel="noopener" data-next-link="with-date">Class Details</a>
         <a class="btn btn-line" href="https://www.instagram.com/faithandfitness_422/" target="_blank" rel="noopener">@faithandfitness_422</a>
@@ -158,6 +159,7 @@
     <div class="wrap next-class-grid">
       <div class="date-card">
         <p class="date-card-eyebrow">Next class</p>
+        <p class="date-card-tag" data-next-title hidden></p>
         <p class="date-card-day" data-next-day>&nbsp;</p>
         <p class="date-card-date" data-next-date>Coming soon</p>
         <p class="date-card-time" data-next-time>&nbsp;</p>
@@ -167,10 +169,21 @@
         </div>
       </div>
       <div class="info-card">
+        <div data-next-speaker hidden>
+          <div class="speaker">
+            <img class="speaker-photo" data-next-speaker-photo alt="" hidden>
+            <div>
+              <p class="info-card-eyebrow">Guest speaker</p>
+              <p class="info-card-title" data-next-speaker-name></p>
+            </div>
+          </div>
+          <p class="info-card-note">Sharing this month's message after the workout, followed by small-group reflection.</p>
+          <div class="info-card-divider"></div>
+        </div>
         <div data-next-coffee hidden>
           <p class="info-card-eyebrow">On-site this month</p>
           <p class="info-card-title" data-next-coffee-name></p>
-          <p class="info-card-note">Grab a coffee from a local vendor before class — proceeds support their small business, not ours.</p>
+          <p class="info-card-note">Coffee from a local small business — come a little early and grab a cup.</p>
           <div class="info-card-divider"></div>
         </div>
         <p class="info-card-eyebrow">Cost</p>
@@ -317,6 +330,6 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="js/main.js?v=2026-11-14"></script>
+<script src="js/main.js?v=2026-12-15"></script>
 </body>
 </html>

@@ -1,10 +1,13 @@
 // ===== NEXT CLASS — update this block each month =====
 const NEXT_CLASS = {
-  date: "2026-11-21", // YYYY-MM-DD
+  date: "2026-12-19", // YYYY-MM-DD
   time: "10:15 AM",
-  reserveUrl: "https://troikastrengthandfitness.wodify.com/OnlineSalesPage/Main?q=MembershipType%7CLocationId%3D6740%26ClassId%3D198736784%26HasProgramAccess%3DFalse", // Wodify booking link for this class; leave "" until Troika posts it
-  coffee: "", // on-site coffee vendor, e.g. "Alive Coffee & More"; leave "" if none
-  flyer: "assets/flyers/2026-11-21.jpg", // this class's flyer image, e.g. "assets/flyers/2026-11-21.jpg"; shown in the "Save your spot?" popup; leave "" if none
+  title: "Christmas Edition", // optional name for a special class; leave "" for a regular month
+  speaker: "Marley Capper", // optional guest speaker; leave "" if none
+  speakerPhoto: "assets/speakers/marley-capper.jpg", // optional photo of the guest speaker, e.g. "assets/speakers/marley-capper.jpg"
+  reserveUrl: "https://troikastrengthandfitness.wodify.com/OnlineSalesPage/Main?q=MembershipType%7CLocationId%3D6740%26ClassId%3D200179735%26HasProgramAccess%3DFalse", // Wodify booking link for this class; leave "" until Troika posts it
+  coffee: "Bori Coffee Co", // on-site coffee vendor, e.g. "Alive Coffee & More"; leave "" if none
+  flyer: "assets/flyers/2026-12-19.jpg", // this class's flyer image, e.g. "assets/flyers/2026-11-21.jpg"; shown in the "Save your spot?" popup; leave "" if none
 };
 // =====================================================
 
@@ -48,13 +51,42 @@ const classIsReservable = classIsUpcoming && Boolean(NEXT_CLASS.reserveUrl);
     setText("[data-next-time]", "Follow @faithandfitness_422");
   }
   setText("[data-next-when]", `${weekday}, ${shortDate} · ${NEXT_CLASS.time}`);
+  const titlePrefix = NEXT_CLASS.title ? `${NEXT_CLASS.title} · ` : "";
+  const speakerSuffix = NEXT_CLASS.speaker ? ` · Guest speaker ${NEXT_CLASS.speaker}` : "";
   setText(
     "[data-next-ticker]",
     classIsUpcoming
-      ? `Next class · ${weekday}, ${shortDate} · ${NEXT_CLASS.time}`
+      ? `Next class · ${titlePrefix}${weekday}, ${shortDate} · ${NEXT_CLASS.time}${speakerSuffix}`
       : "Next date coming soon · Follow @faithandfitness_422",
   );
   if (classIsUpcoming) setText("[data-next-hero]", `${weekday}, ${shortDate} · ${NEXT_CLASS.time} · Free for everyone`);
+
+  // Special-class extras (title, guest speaker) only show for an upcoming class that has them
+  const showWhen = (selector, show) => {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.hidden = !show;
+    });
+  };
+  const specialLine = [NEXT_CLASS.title, NEXT_CLASS.speaker && `Guest speaker ${NEXT_CLASS.speaker}`]
+    .filter(Boolean)
+    .join(" · ");
+  if (classIsUpcoming && specialLine) setText("[data-next-special]", specialLine);
+  showWhen("[data-next-special]", classIsUpcoming && Boolean(specialLine));
+
+  if (classIsUpcoming && NEXT_CLASS.title) setText("[data-next-title]", NEXT_CLASS.title);
+  showWhen("[data-next-title]", classIsUpcoming && Boolean(NEXT_CLASS.title));
+
+  if (classIsUpcoming && NEXT_CLASS.speaker) {
+    setText("[data-next-speaker-name]", NEXT_CLASS.speaker);
+    document.querySelectorAll("[data-next-speaker-photo]").forEach((img) => {
+      if (NEXT_CLASS.speakerPhoto) {
+        img.src = NEXT_CLASS.speakerPhoto;
+        img.alt = `${NEXT_CLASS.speaker}, guest speaker`;
+        img.hidden = false;
+      }
+    });
+  }
+  showWhen("[data-next-speaker]", classIsUpcoming && Boolean(NEXT_CLASS.speaker));
 
   const coffee = document.querySelector("[data-next-coffee]");
   if (coffee && classIsUpcoming && NEXT_CLASS.coffee) {

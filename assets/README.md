@@ -12,6 +12,7 @@ group photo cropped from a post with a verse overlay):
 - `assets/wordmark-flyer.png` → source art for the OG/link-card image
 - `assets/ff-wordmark-white.png` → white, transparent-background Faith & Fitness wordmark (made from `wordmark-flyer.png`) used big in the homepage hero
 - `assets/flyers/` → one flyer per class (named by date, e.g. `2026-11-21.jpg`), shown in the "Save your spot?" popup via `flyer` in `NEXT_CLASS`
+- `assets/speakers/` → guest speaker headshots (square, ~320px, e.g. `marley-capper.jpg`), shown in the next-class card via `speakerPhoto` in `NEXT_CLASS`
 - Homepage hero background → `assets/coaching.jpg`, `assets/hero/group.jpg`, `assets/hero/lift-1.jpg`, `assets/hero-6.jpg` (worship), `assets/hero/class.jpg`, `assets/hero/lift-2.jpg`, cross-fading in that order every 6 seconds. The `assets/hero/` photos are from troikastrengthandfitness.com. To add or remove one, edit the `<img>` list inside `.hero-bg` in `index.html` (only the first keeps `class="is-active"`); use photos without text on them.
 - `assets/og-image.jpg` → social share link-card image (1200x630)
 - `assets/favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png` → browser tab / home-screen icons
@@ -26,4 +27,4 @@ wheel/touch/drag interaction, resuming a couple seconds after the user lets go (
 for a seamless loop — keep both copies in sync, same order). Past Classes should only ever hold
 one real flyer per actual past class; general/candid photos belong in the hero carousel instead.
 
-The next class's date, time, booking link, coffee vendor, and flyer (shown in the "Save your spot?" popup) all live in the `NEXT_CLASS` block at the top of `js/main.js` — update that one block each month.
+The next class's date, time, booking link, coffee vendor, and flyer (shown in the "Save your spot?" popup) all live in the `NEXT_CLASS` block at the top of `js/main.js` — update that one block each month. For a special class, also fill in `title` (e.g. "Christmas Edition"), `speaker`, and `speakerPhoto`; leave them "" on a regular month and those extras stay hidden.
