@@ -327,6 +327,16 @@ a { color: inherit; text-decoration: none; }
   margin: 20px 0 0;
 }
 
+.hero-special {
+  font-family: var(--font-bold);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 8px 0 0;
+}
+
 .hero-actions {
   margin-top: 26px;
   display: flex;
@@ -757,6 +767,36 @@ body.no-scroll { overflow: hidden; }
   margin: 0 0 10px;
 }
 
+.date-card-tag {
+  display: inline-block;
+  font-family: var(--font-bold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--accent-bright);
+  border-radius: 999px;
+  padding: 5px 12px;
+  margin: 0 0 10px;
+}
+.date-card-tag[hidden] { display: none; }
+
+.speaker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.speaker-photo {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--line);
+}
+.speaker-photo[hidden] { display: none; }
+
 .date-card-day {
   font-size: 16px;
   font-weight: 600;
@@ -1155,7 +1195,7 @@ body.no-scroll { overflow: hidden; }
   .brand-mark { width: 46px; height: 46px; }
   .hero-presents { flex-direction: column; font-size: 10px; letter-spacing: 2.4px; gap: 10px; }
   .hero-presents img { width: 44px; }
-  .hero-when { font-size: 11px; letter-spacing: 1.6px; }
+  .hero-when, .hero-special { font-size: 11px; letter-spacing: 1.6px; }
   .hero-actions .btn { width: 100%; max-width: 320px; }
 }
 
